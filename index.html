@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tokutei Gino 2 (建設) – Bộ đề tiếp theo</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#fff;color:#111;}
+  header{padding:14px 16px;border-bottom:1px solid #e5e5e5;position:sticky;top:0;background:#fff;z-index:5;}
+  h1{margin:0;font-size:16px;}
+  .sub{margin:6px 0 0;font-size:12px;color:#555;line-height:1.4}
+  main{max-width:980px;margin:0 auto;padding:14px 16px 88px;}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+  button{border:1px solid #ddd;background:#fafafa;padding:9px 10px;border-radius:10px;cursor:pointer;font-weight:800}
+  button.primary{background:#111;color:#fff;border-color:#111}
+  .pill{font-size:12px;color:#333;background:#f5f5f5;border:1px solid #e5e5e5;border-radius:999px;padding:6px 10px}
+  .q{border:1px solid #eaeaea;border-radius:14px;padding:12px;margin:10px 0}
+  .qnum{font-weight:900}
+  .tip{color:#b00020;font-weight:900;font-size:12px;margin-top:4px}
+  .jp{margin:6px 0 0;line-height:1.45}
+  .vi{margin:6px 0 0;line-height:1.45;color:#222}
+  .opts{margin-top:10px;display:grid;gap:8px}
+  label{display:flex;gap:10px;align-items:flex-start;border:1px solid #e5e5e5;border-radius:12px;padding:10px;cursor:pointer}
+  input{margin-top:3px}
+  .muted{color:#666;font-size:12px;line-height:1.35}
+  .result{margin-top:10px;padding:10px;border-radius:12px;border:1px solid #e5e5e5;background:#fafafa;display:none}
+  .ok{color:#0b6b2f;font-weight:900}
+  .bad{color:#b00020;font-weight:900}
+  details{margin-top:8px}
+  summary{cursor:pointer;font-weight:900}
+  .footer{position:fixed;left:0;right:0;bottom:0;border-top:1px solid #e5e5e5;background:#fff;padding:10px 12px}
+  .footer .wrap{max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .warn{color:#b00020;font-weight:900}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tokutei Gino 2（特定技能2号）建設 – Bộ đề tiếp theo</h1>
+  <div class="sub">
+    Chọn đáp án → bấm <b>Kiểm tra</b> để xem đúng/sai. Bấm <b>Ẩn/Hiện đáp án</b> để học.
+    <br><span class="warn">🔴 MẸO</span> = câu nên học theo “từ khóa”, không cần hiểu 100% tiếng Nhật.
+    <br><span class="warn">Lưu ý:</span> Hiện có <b>40 câu</b> từ nội dung sếp dán. Slot <b>41–50</b> đang chờ 10 câu còn lại.
+  </div>
+</header>
+
+<main>
+  <div class="bar">
+    <span class="pill">Tổng câu: <b id="total"></b></span>
+    <span class="pill">Đã chọn: <b id="picked">0</b></span>
+    <span class="pill">Đúng: <b id="correct">0</b></span>
+    <span class="pill">Sai: <b id="wrong">0</b></span>
+    <button class="primary" onclick="checkAll()">Kiểm tra</button>
+    <button onclick="toggleAnswers()">Ẩn/Hiện đáp án + giải thích</button>
+    <button onclick="resetAll()">Làm lại</button>
+  </div>
+
+  <div id="list"></div>
+</main>
+
+<div class="footer">
+  <div class="wrap">
+    <div class="muted">Tip học nhanh: đọc dòng VI → chọn đáp án → mở giải thích để “chốt từ khóa”.</div>
+    <div>
+      <button class="primary" onclick="checkAll()">Kiểm tra</button>
+      <button onclick="scrollToTop()">Lên đầu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  // 1
+  {
+    id: 1,
+    tip: true,
+    tipNote: "パワハラ 6類型: 攻撃/切り離し/過大要求/過小要求/個の侵害/人間関係",
+    question: "パワーハラスメントについて、間違（まちが）っているものを一つ（ひと）選（えら）べ",
+    questionVI: "Về quấy rối quyền lực (パワハラ), chọn 1 đáp án sai (không thuộc hành vi quấy rối).",
+    options: [
+      {key:"A", text:"精神的（せいしんてき）な攻撃（こうげき）", vi:"Tấn công tinh thần"},
+      {key:"B", text:"人間（にんげん）関係（かんけい）から切（き）り離（はな）し", vi:"Cô lập khỏi quan hệ con người"},
+      {key:"C", text:"健康（けんこう）管理（かんり）", vi:"Quản lý sức khỏe"},
+      {key:"D", text:"身体的（しんたいてき）な攻撃（こうげき）", vi:"Tấn công thể chất"}
+    ],
+    answer:"C",
+    explainVI:
+`Đáp án C vì “健康管理 = quản lý sức khỏe” là việc quản lý/ chăm sóc sức khỏe, không phải hành vi quấy rối.
+パワハラ thường là: tấn công tinh thần, tấn công thể chất, cô lập…`
+  },
+
+  // 2
+  {
+    id: 2,
+    tip: true,
+    tipNote: "高所（こうしょ）= ハーネス",
+    question: "高所（こうしょ）作業（さぎょう）とき、安全（あんぜん）のため何を使わなければならないか",
+    questionVI: "Làm việc trên cao: vì an toàn bắt buộc dùng gì?",
+    options: [
+      {key:"A", text:"フルハーネス型（がた）墜落（ついらく）制止用（せいしよう）器具（きぐ）", vi:"Dây đai toàn thân chống rơi (full harness)"},
+      {key:"B", text:"ヘルメット", vi:"Mũ bảo hộ"},
+      {key:"C", text:"保護（ほご）メガネ", vi:"Kính bảo hộ"},
+      {key:"D", text:"保護（ほご）マスク", vi:"Khẩu trang bảo hộ"}
+    ],
+    answer:"A",
+    explainVI:
+`Công việc trên cao phải dùng “フルハーネス型 墜落制止用器具” để phòng ngừa rơi ngã.
+Mũ/kính/mask cũng quan trọng nhưng không thay thế full harness.`
+  },
+
+  // 3
+  {
+    id: 3,
+    question: "家庭（かてい）ごみや産業（さんぎょう）廃棄物（はいきぶつ）などを燃（も）やすための炉（ろ）は何（なん）というか。",
+    questionVI: "Lò dùng để đốt rác sinh hoạt và chất thải công nghiệp gọi là gì?",
+    options: [
+      {key:"A", text:"キューポラ", vi:"Lò cupola (luyện gang)"},
+      {key:"B", text:"焼鈍炉（しょうどんろ）", vi:"Lò ủ (annealing)"},
+      {key:"C", text:"焼却炉（しょうきゃくろ）", vi:"Lò đốt (incinerator)"},
+      {key:"D", text:"脱臭炉（だっしゅうろ）", vi:"Lò khử mùi"}
+    ],
+    answer:"C",
+    explainVI:
+`“焼却（しょうきゃく）= đốt” → 焼却炉 là lò đốt rác/chất thải.`
+  },
+
+  // 4
+  {
+    id: 4,
+    question: "地震（じしん）のエネルギーを建物（たてもの）に伝（つた）えにくくするために、基礎（きそ）部分（ぶぶん）にアイソレータやダンパーなどを設置（せっち）する工事（こうじ）は何（なん）というか",
+    questionVI: "Lắp isolator/damper ở phần móng để khó truyền năng lượng động đất lên nhà: gọi là gì?",
+    options: [
+      {key:"A", text:"免震（めんしん）装置（そうち）", vi:"Thiết bị/công tác cách chấn (base isolation)"},
+      {key:"B", text:"ボーリング", vi:"Khoan khảo sát"},
+      {key:"C", text:"制振（せいしん）装置（そうち）", vi:"Thiết bị/công tác giảm chấn (giảm rung)"},
+      {key:"D", text:"消防（しょうぼう）設備（せつび）", vi:"Thiết bị phòng cháy chữa cháy"}
+    ],
+    answer:"A",
+    explainVI:
+`“免震” là cách ly rung động ở phần móng bằng isolator.
+“制振” là giảm rung bằng damper trong kết cấu, khác với 免震 ở móng.`
+  },
+
+  // 5
+  {
+    id: 5,
+    question: "PDCA サイクルとは、業務（ぎょうむ）の改善（かいぜん）や効率化（こうりつか）を図（はか）るために、計画（けいかく）・実行（じっし）・改善（かいぜん）の以外（いがい）に何（なに）を繰（く）り返（か）すか",
+    questionVI: "PDCA: ngoài Kế hoạch–Thực hiện–Cải tiến, còn lặp lại gì?",
+    options: [
+      {key:"A", text:"配慮（はいりょ）", vi:"Quan tâm/cân nhắc"},
+      {key:"B", text:"評価（ひょうか）", vi:"Đánh giá/kiểm tra"},
+      {key:"C", text:"監視（かんし）", vi:"Giám sát"},
+      {key:"D", text:"工期（こうき）", vi:"Tiến độ/ thời hạn thi công"}
+    ],
+    answer:"B",
+    explainVI:
+`PDCA = Plan（計画）Do（実行）Check（評価）Act（改善）.
+Thiếu “Check” nên đáp án là 評価.`
+  },
+
+  // 6
+  {
+    id: 6,
+    question: "港（みなと）で船（ふね）から荷物（にもつ）を積（つ）んだり降（お）ろしたりするために船（ふね）が止（と）まる施設（しせつ）は何（なん）の工事（こうじ）ですか。",
+    questionVI: "Cơ sở để tàu dừng bốc/dỡ hàng ở cảng là công trình gì?",
+    options: [
+      {key:"A", text:"埋（う）め立（た）て工事（こうじ）", vi:"Công tác lấn biển/đắp đất tạo bãi"},
+      {key:"B", text:"防波堤（ぼうはてい）工事（こうじ）", vi:"Công trình đê chắn sóng"},
+      {key:"C", text:"岸壁（がんぺき）工事（こうじ）", vi:"Công trình cầu cảng/ kè bến (quay wall)"},
+      {key:"D", text:"浚渫（しゅんせつ）工事（こうじ）", vi:"Công tác nạo vét"}
+    ],
+    answer:"C",
+    explainVI:
+`Bốc/dỡ hàng cần nơi tàu cập bến → 岸壁（がんぺき） là “bến/cầu cảng”.`
+  },
+
+  // 7
+  {
+    id: 7,
+    question: "その日（ひ）の作業（さぎょう）手順（てじゅん）を作業員（さぎょういん）に指示（しじ）するため、職長（しょくちょう）は何（なに）をしなければならないか",
+    questionVI: "Để chỉ đạo trình tự công việc trong ngày cho công nhân, tổ trưởng phải làm gì?",
+    options: [
+      {key:"A", text:"機械（きかい）配置（はいち）を確認（かくにん）", vi:"Kiểm tra bố trí máy móc"},
+      {key:"B", text:"作業員（さぎょういん）の健康（けんこう）を確認（かくにん）", vi:"Kiểm tra sức khỏe công nhân"},
+      {key:"C", text:"他（ほか）の業者（ぎょうしゃ）の状態（じょうたい）を確認（かくにん）", vi:"Kiểm tra tình trạng đội/nhà thầu khác"},
+      {key:"D", text:"作業（さぎょう）手順（てじゅん）を確認（かくにん）", vi:"Xác nhận trình tự/ quy trình công việc"}
+    ],
+    answer:"D",
+    explainVI:
+`Muốn “指示作業手順” thì trước hết 職長 phải “確認 作業手順” (xác nhận quy trình).`
+  },
+
+  // 8
+  {
+    id: 8,
+    question: "トイレの便器（べんき）、洗面器（せんめんき）などを設置（せっち）する工事（こうじ）は何（なん）ですか。",
+    questionVI: "Lắp bồn cầu, lavabo… thuộc công tác gì?",
+    options: [
+      {key:"A", text:"衛生（えいせい）器具（きぐ）設備（せつび）工事（こうじ）", vi:"Thi công thiết bị vệ sinh (sanitary fixtures)"},
+      {key:"B", text:"給湯（きゅうとう）設備（せつび）", vi:"Thiết bị cấp nước nóng"},
+      {key:"C", text:"排水（はいすい）•通気（つうき）設備（せつび）", vi:"Thiết bị thoát nước/ thông khí"},
+      {key:"D", text:"給水（きゅうすい）設備（せつび）工事（こうじ）", vi:"Thi công cấp nước"}
+    ],
+    answer:"A",
+    explainVI:
+`便器・洗面器 = “器具” (đồ dùng/thiết bị vệ sinh) → 衛生器具設備工事.`
+  },
+
+  // 9
+  {
+    id: 9,
+    question: "鉄筋（てっきん）の長（なが）さが足（た）りない場合（ばあい）、2本（ほん）の鉄筋（てっきん）をつなぎ合（あ）わせて長（なが）い1本（ほん）にする工事（こうじ）は何（なん）というか。",
+    questionVI: "Khi thép không đủ dài, nối 2 thanh thành 1 thanh dài hơn gọi là gì?",
+    options: [
+      {key:"A", text:"溶接（ようせつ）工事（こうじ）", vi:"Thi công hàn"},
+      {key:"B", text:"鉄筋（てっきん）工事（こうじ）", vi:"Công tác cốt thép (chung)"},
+      {key:"C", text:"杭（くい）工事（こうじ）", vi:"Thi công cọc"},
+      {key:"D", text:"鉄筋（てっきん）継手（つぎて）工事（こうじ）", vi:"Thi công mối nối cốt thép"}
+    ],
+    answer:"D",
+    explainVI:
+`“継手（つぎて）” = mối nối. Nối 2 thép thành 1 → 鉄筋継手工事.`
+  },
+
+  // 10
+  {
+    id: 10,
+    question: "掘削（くっさく）して地下工事や基礎工事が終わった後、余分な空間を土で埋める作業は何というか。",
+    questionVI: "Sau khi đào và làm xong móng/thi công ngầm, lấp lại khoảng trống bằng đất gọi là gì?",
+    options: [
+      {key:"A", text:"埋戻（うめもど）し作業（さぎょう）", vi:"Công tác lấp trả (backfilling)"},
+      {key:"B", text:"押土（おしど）作業（さぎょう）", vi:"Đẩy đất"},
+      {key:"C", text:"盛土（もりど）作業（さぎょう）", vi:"Đắp đất (đắp tạo cao độ mới)"},
+      {key:"D", text:"掘削（くっさく）作業（さぎょう）", vi:"Công tác đào"}
+    ],
+    answer:"A",
+    explainVI:
+`“埋戻し” là lấp lại sau khi đào xong và hoàn thiện hạng mục.`
+  },
+
+  // 11
+  {
+    id: 11,
+    question: "標準仕様書より、さらに具体的な内容が特記事項として書かれた書類は何というか",
+    questionVI: "Tài liệu ghi chi tiết bổ sung so với tiêu chuẩn, dưới dạng 'đặc ký' gọi là gì?",
+    options: [
+      {key:"A", text:"設計図（せっけいず）", vi:"Bản vẽ thiết kế"},
+      {key:"B", text:"構造図（こうぞうず）", vi:"Bản vẽ kết cấu"},
+      {key:"C", text:"標準（ひょうじゅん）仕様書（しようしょ）", vi:"Tiêu chuẩn/spec tiêu chuẩn"},
+      {key:"D", text:"特記（とっき）仕様書（しようしょ）", vi:"Spec đặc ký (điều khoản đặc biệt)"}
+    ],
+    answer:"D",
+    explainVI:
+`“特記” = ghi chú đặc biệt. Spec ghi thêm chi tiết → 特記仕様書.`
+  },
+
+  // 12
+  {
+    id: 12,
+    tip: true,
+    tipNote: "目上に言う: お疲れ様です（ご苦労さまは目上→目下）",
+    question: "目上（めうえ）のひとが自分にしてくれたことに対して感謝し、労う意味がある言葉は何ですか。",
+    questionVI: "Nói với người trên để cảm ơn và ghi nhận công sức: câu nào đúng?",
+    options: [
+      {key:"A", text:"ご苦労（くろう）さま", vi:"Cám ơn vất vả (thường người trên nói với người dưới)"},
+      {key:"B", text:"ご安全（あんぜん）に", vi:"Chúc an toàn"},
+      {key:"C", text:"お疲（つか）れ様（さま）です", vi:"Bạn đã vất vả rồi / cảm ơn vì đã cố gắng"},
+      {key:"D", text:"失礼（しつれい）します", vi:"Xin phép/ thất lễ"}
+    ],
+    answer:"C",
+    explainVI:
+`Với người trên, dùng “お疲れ様です” là lịch sự, đúng ngữ cảnh cảm ơn/ghi nhận.
+“ご苦労さま” thường là người trên nói với người dưới.`
+  },
+
+  // 13
+  {
+    id: 13,
+    question: "スキルアップしているかどうかを正確に自己評価するために重要なのは何か",
+    questionVI: "Để tự đánh giá chính xác mình có tiến bộ kỹ năng hay không, điều quan trọng là gì?",
+    options: [
+      {key:"A", text:"新しいことにチャレンジする", vi:"Thử thách điều mới"},
+      {key:"B", text:"専門テキストから知識を勉強する", vi:"Học kiến thức từ tài liệu chuyên môn"},
+      {key:"C", text:"他者（たしゃ）からのフィードバックを積極的に求める", vi:"Chủ động xin phản hồi từ người khác"},
+      {key:"D", text:"自分でフィードバックを積極的に求める", vi:"Tự xin phản hồi (câu này mơ hồ/không rõ đối tượng)"}
+    ],
+    answer:"C",
+    explainVI:
+`Muốn “đánh giá chính xác” thì cần dữ liệu khách quan → xin feedback từ người khác (cấp trên/đồng nghiệp).`
+  },
+
+  // 14
+  {
+    id: 14,
+    question: "コンクリートに振動を与えて空気を除去し、型枠の隅々まで行き渡らせる機械は何というか",
+    questionVI: "Máy tạo rung cho bê tông để đuổi bọt khí, giúp bê tông vào khuôn đều là máy gì?",
+    options: [
+      {key:"A", text:"掘削（くっさく）機械（きかい）", vi:"Máy đào"},
+      {key:"B", text:"バイブレーター", vi:"Máy đầm rung (vibrator)"},
+      {key:"C", text:"ローラ", vi:"Lu (roller)"},
+      {key:"D", text:"こて", vi:"Bay (xoa mặt)"}
+    ],
+    answer:"B",
+    explainVI:
+`Đầm rung bê tông = バイブレーター.`
+  },
+
+  // 15
+  {
+    id: 15,
+    question: "設計図（せっけいず）は何（なに）が反映（はんえい）されるか",
+    questionVI: "Bản vẽ thiết kế phản ánh điều gì?",
+    options: [
+      {key:"A", text:"現場（げんば）説明書（せつめいしょ）", vi:"Tài liệu giải thích hiện trường"},
+      {key:"B", text:"コンセントや照明などの電気系の配線", vi:"Dây điện ổ cắm/đèn (chỉ 1 phần)"},
+      {key:"C", text:"完成するために必要な手順や方法", vi:"Trình tự/phương pháp thi công"},
+      {key:"D", text:"施主（せしゅ）が望む性能や形状・寸法・取り合い部の収まり方", vi:"Yêu cầu của chủ: hiệu năng, hình dạng, kích thước, chi tiết lắp ghép"}
+    ],
+    answer:"D",
+    explainVI:
+`設計図 phản ánh yêu cầu thiết kế tổng thể của chủ đầu tư: tính năng, hình dạng, kích thước, chi tiết.`
+  },
+
+  // 16
+  {
+    id: 16,
+    question: "有線（ゆうせん）設備（せつび）にないものはどれか",
+    questionVI: "Cái nào KHÔNG thuộc thiết bị truyền dẫn có dây (hữu tuyến)?",
+    options: [
+      {key:"A", text:"電柱（でんちゅう）", vi:"Cột điện/cột treo dây"},
+      {key:"B", text:"保安器（ほあんき）", vi:"Thiết bị bảo vệ/đầu nối an toàn"},
+      {key:"C", text:"光（ひかり）ファイバーケーブル", vi:"Cáp quang"},
+      {key:"D", text:"アンテナ", vi:"Anten (vô tuyến)"}
+    ],
+    answer:"D",
+    explainVI:
+`アンテナ thuộc truyền sóng (không dây), không phải “有線設備”.`
+  },
+
+  // 17
+  {
+    id: 17,
+    question: "電柱で電線をつなぎ、建物内に電気を供給するための工事は何ですか",
+    questionVI: "Nối dây trên cột điện và cấp điện vào trong công trình là loại công tác gì?",
+    options: [
+      {key:"A", text:"内線（ないせん）工事（こうじ）", vi:"Thi công điện trong nhà"},
+      {key:"B", text:"外線（がいせん）工事（こうじ）", vi:"Thi công đường dây ngoài (ngoại tuyến)"},
+      {key:"C", text:"発電（はつでん）設備（せつび）工事（こうじ）", vi:"Thi công thiết bị phát điện"},
+      {key:"D", text:"接地（せっち）工事（こうじ）", vi:"Thi công tiếp địa"}
+    ],
+    answer:"B",
+    explainVI:
+`電柱・電線・供給 = phần ngoài công trình → 外線工事.`
+  },
+
+  // 18
+  {
+    id: 18,
+    question: "『OJT』とは何（なに）か？",
+    questionVI: "OJT là gì?",
+    options: [
+      {key:"A", text:"作業員のモチベーションに力を入れること", vi:"Tập trung động lực làm việc"},
+      {key:"B", text:"職長は作業内容に応じて作業員を適切に配置すること", vi:"Bố trí nhân lực phù hợp"},
+      {key:"C", text:"上司や先輩に知識や技術を身につけさせること", vi:"Làm cho cấp trên/hay đàn anh học kỹ năng (sai hướng)"},
+      {key:"D", text:"職場の上司や先輩が部下や後輩に知識や技術を身につけさせる教育", vi:"Đào tạo tại chỗ: cấp trên/đàn anh kèm cặp cấp dưới"}
+    ],
+    answer:"D",
+    explainVI:
+`OJT = On-the-Job Training: học ngay tại nơi làm việc, được kèm bởi người có kinh nghiệm.`
+  },
+
+  // 19
+  {
+    id: 19,
+    tip: true,
+    tipNote: "対策（たいさく）= làm GIẢM, không phải làm TĂNG",
+    question: "熱中症（ねっちゅうしょう）対策（たいさく）の取り組みについて、間違っているものを選べ",
+    questionVI: "Về biện pháp chống say nắng/heatstroke, chọn đáp án sai.",
+    options: [
+      {key:"A", text:"気象庁（きしょうちょう）の気象情報を活用する", vi:"Dùng thông tin thời tiết"},
+      {key:"B", text:"温度計（おんどけい）・湿度計（しつどけい）の設置", vi:"Lắp nhiệt kế/ẩm kế"},
+      {key:"C", text:"アプリの利用（りよう）", vi:"Dùng ứng dụng hỗ trợ"},
+      {key:"D", text:"暑（あつ）さ指数（しすう）の増加（ぞうか）", vi:"Tăng chỉ số nóng (không phải biện pháp)"}
+    ],
+    answer:"D",
+    explainVI:
+`Biện pháp là để GIẢM nguy cơ, không phải “làm tăng chỉ số nóng”.
+A/B/C đều là cách theo dõi – phòng ngừa.`
+  },
+
+  // 20
+  {
+    id: 20,
+    question: "すでに済（す）んだ作業工程の一部を修正することは何というか",
+    questionVI: "Sửa một phần của công việc đã làm xong gọi là gì?",
+    options: [
+      {key:"A", text:"手遅（ておく）れ", vi:"Quá muộn"},
+      {key:"B", text:"手違（てちが）い", vi:"Nhầm lẫn"},
+      {key:"C", text:"手戻（てもど）り", vi:"Làm lại do quay lui tiến độ"},
+      {key:"D", text:"手直（てなお）し", vi:"Sửa lại/ chỉnh sửa một phần"}
+    ],
+    answer:"D",
+    explainVI:
+`“一部を修正” = chỉnh sửa một phần → 手直し.
+手戻り thường là phải quay lại làm lại theo quy trình/tiến độ lớn hơn.`
+  },
+
+  // 21
+  {
+    id: 21,
+    question: "作業開始前にKY活動を行う手順として、最初に行われるものを選べ",
+    questionVI: "Quy trình KY (dự đoán nguy hiểm) trước khi làm: bước đầu tiên là gì?",
+    options: [
+      {key:"A", text:"危険（きけん）の発見（はっけん）", vi:"Phát hiện nguy hiểm"},
+      {key:"B", text:"対策（たいさく）の検討（けんとう）", vi:"Xem xét biện pháp"},
+      {key:"C", text:"行動（こうどう）目標（もくひょう）の決定（けってい）", vi:"Quyết định mục tiêu hành động"},
+      {key:"D", text:"かけ声（ごえ）をかける", vi:"Hô khẩu hiệu"}
+    ],
+    answer:"A",
+    explainVI:
+`Trước hết phải “nhìn ra nguy hiểm” rồi mới nghĩ biện pháp và chốt hành động.`
+  },
+
+  // 22
+  {
+    id: 22,
+    question: "建設現場で事務所の労働者数が50人以上の場合、設置が義務付けられているものは何か",
+    questionVI: "Văn phòng công trường có từ 50 lao động trở lên: bắt buộc lập gì?",
+    options: [
+      {key:"A", text:"安全（あんぜん）衛生（えいせい）委員会（いいんかい）", vi:"Ủy ban an toàn vệ sinh"},
+      {key:"B", text:"監督者（かんとくしゃ）", vi:"Người giám sát"},
+      {key:"C", text:"施工（せこう）管理者（かんりしゃ）", vi:"Quản lý thi công"},
+      {key:"D", text:"職長（しょくちょう）", vi:"Tổ trưởng"}
+    ],
+    answer:"A",
+    explainVI:
+`Theo quy định, quy mô 50 người trở lên phải có 安全衛生委員会.`
+  },
+
+  // 23
+  {
+    id: 23,
+    question: "航空法（こうくうほう）により登録（とうろく）の対象となっているものはどれか",
+    questionVI: "Theo Luật hàng không, đối tượng phải đăng ký là gì?",
+    options: [
+      {key:"A", text:"トランシーバー", vi:"Bộ đàm"},
+      {key:"B", text:"光ファイバーによる通信", vi:"Liên lạc bằng cáp quang"},
+      {key:"C", text:"無人（むじん）航空機（こうくうき）（ドローン）", vi:"Máy bay không người lái (drone)"},
+      {key:"D", text:"地下の駐車場施設設備", vi:"Thiết bị bãi đỗ xe ngầm"}
+    ],
+    answer:"C",
+    explainVI:
+`Luật hàng không quản lý/đăng ký liên quan “航空機” → drone thuộc đối tượng.`
+  },
+
+  // 24
+  {
+    id: 24,
+    tip: true,
+    tipNote: "KY = 危険を洗い出し → 対策 → 共有（指差しは別系）",
+    question: "危険予知（KY）活動は何をやりますか。正しくないものを選べ",
+    questionVI: "Hoạt động KY làm gì? Chọn đáp án KHÔNG đúng.",
+    options: [
+      {key:"A", text:"作業場所や作業内容の危険の洗い出し", vi:"Liệt kê nguy hiểm theo nơi/công việc"},
+      {key:"B", text:"危険予知（よち）", vi:"Dự đoán nguy hiểm"},
+      {key:"C", text:"危険の除去や軽減", vi:"Loại bỏ/giảm nguy hiểm"},
+      {key:"D", text:"指差（ゆびさ）し呼称（こしょう）の必要性", vi:"Tính cần thiết của chỉ tay–hô (khác mảng, không phải nội dung chính KY)"}
+    ],
+    answer:"D",
+    explainVI:
+`KY tập trung: tìm nguy hiểm → dự đoán → đưa biện pháp giảm/loại bỏ → chia sẻ.
+指差し呼称 thường là kỹ thuật an toàn riêng, không phải “nội dung cốt lõi” của KY trong câu hỏi dạng này.`
+  },
+
+  // 25
+  {
+    id: 25,
+    question: "都市化することで都市の気温が周辺より高くなる現象は何というか",
+    questionVI: "Hiện tượng đô thị hóa làm nhiệt độ trong thành phố cao hơn vùng xung quanh gọi là gì?",
+    options: [
+      {key:"A", text:"熱中症（ねっちゅうしょう）", vi:"Say nắng/heatstroke"},
+      {key:"B", text:"ヒートアイランド", vi:"Đảo nhiệt đô thị (heat island)"},
+      {key:"C", text:"地盤（じばん）沈下（ちんか）", vi:"Sụt lún nền đất"},
+      {key:"D", text:"地球温暖化（おんだんか）", vi:"Nóng lên toàn cầu"}
+    ],
+    answer:"B",
+    explainVI:
+`Đô thị nóng hơn xung quanh = ヒートアイランド.`
+  },
+
+  // 26
+  {
+    id: 26,
+    question: "品質（ひんしつ）には何があるか？",
+    questionVI: "Trong xây dựng, chất lượng gồm những loại nào?",
+    options: [
+      {key:"A", text:"『設計（せっけい）品質』と『施工（せこう）品質』の2つがある", vi:"Chất lượng thiết kế và chất lượng thi công"},
+      {key:"B", text:"『資材品質』と『作業品質』", vi:"Chất lượng vật tư và chất lượng công việc"},
+      {key:"C", text:"6品質がある", vi:"Có 6 loại chất lượng"},
+      {key:"D", text:"『5S品質』がある", vi:"Có chất lượng 5S"}
+    ],
+    answer:"A",
+    explainVI:
+`Cách phân loại cơ bản, hay dùng trong đề: 設計品質 + 施工品質.`
+  },
+
+  // 27
+  {
+    id: 27,
+    question: "トラス構造（こうぞう）はどんな構造ですか。正しいものを一つ選びなさい。",
+    questionVI: "Kết cấu truss (トラス) là kết cấu như thế nào?",
+    options: [
+      {key:"A", text:"柱と柱の間に筋交いを入れて補強する構造", vi:"Bracing (giằng chéo)"},
+      {key:"B", text:"柱と梁の接合部を剛接合で鉄骨どうしを接合する構造", vi:"Khung cứng (ラーメン)"},
+      {key:"C", text:"四角形を基本とした構造", vi:"Cấu trúc cơ bản hình vuông"},
+      {key:"D", text:"三角形を基本とし屋根・ドーム・橋梁などで使われる", vi:"Cấu trúc tam giác dùng mái, dome, cầu…"}
+    ],
+    answer:"D",
+    explainVI:
+`トラス = tam giác (các thanh tạo giàn) dùng nhiều ở mái/dome/cầu.`
+  },
+
+  // 28
+  {
+    id: 28,
+    question: "耐久性があり、水に強く、滑りにくいアスファルトを敷き均して締め固めるのはどんな工事か",
+    questionVI: "Rải và lu lèn asphalt bền, chống nước, chống trơn là công tác gì?",
+    options: [
+      {key:"A", text:"路床（ろしょう）工事（こうじ）", vi:"Nền đường (subgrade)"},
+      {key:"B", text:"路盤（ろばん）工事（こうじ）", vi:"Móng đường (base course)"},
+      {key:"C", text:"基層（きそう）工事（こうじ）", vi:"Lớp dưới (binder/base layer)"},
+      {key:"D", text:"表装（ひょうそう）工事（こうじ）", vi:"Lớp mặt đường (surface paving)"}
+    ],
+    answer:"D",
+    explainVI:
+`Rải asphalt lớp mặt = 表装工事.`
+  },
+
+  // 29
+  {
+    id: 29,
+    question: "杭工事において、工場で製作した杭を運び込んで作る工法は何か",
+    questionVI: "Thi công cọc: mang cọc sản xuất sẵn từ nhà máy tới công trường gọi là gì?",
+    options: [
+      {key:"A", text:"ボーリング", vi:"Khoan"},
+      {key:"B", text:"試掘（しくつ）", vi:"Đào thử"},
+      {key:"C", text:"既成杭（きせいくい）", vi:"Cọc đúc sẵn (precast pile)"},
+      {key:"D", text:"場所打ちコンクリート杭", vi:"Cọc khoan nhồi/đổ tại chỗ"}
+    ],
+    answer:"C",
+    explainVI:
+`“工場で製作” = sản xuất sẵn → 既成杭.`
+  },
+
+  // 30
+  {
+    id: 30,
+    question: "現場での職長として他の作業員と話しています。急いで伝えることがある。その時まず何を言いますか。",
+    questionVI: "Là tổ trưởng đang nói chuyện, có việc gấp cần báo. Trước tiên nói câu nào?",
+    options: [
+      {key:"A", text:"おはようございます", vi:"Chào buổi sáng"},
+      {key:"B", text:"おじゃまします", vi:"Xin phép làm phiền (vào nhà/người khác)"},
+      {key:"C", text:"失礼（しつれい）します", vi:"Xin thất lễ / xin phép nói chen"},
+      {key:"D", text:"ご苦労（くろう）さま", vi:"Cám ơn vất vả (thường người trên nói với người dưới)"}
+    ],
+    answer:"C",
+    explainVI:
+`Khi cần chen lời/làm gián đoạn để nói gấp: “失礼します” là phù hợp nhất.`
+  },
+
+  // 31
+  {
+    id: 31,
+    question: "思い込み、見違い、聞き違いが原因となるヒューマンエラーは何というか",
+    questionVI: "Lỗi do tưởng nhầm, nhìn nhầm, nghe nhầm gọi là gì?",
+    options: [
+      {key:"A", text:"認知（にんち）ミス", vi:"Lỗi nhận thức"},
+      {key:"B", text:"連絡（れんらく）不足（ふそく）", vi:"Thiếu liên lạc"},
+      {key:"C", text:"慣れによる手抜き", vi:"Lơ là do quen tay"},
+      {key:"D", text:"集団欠陥（けっかん）", vi:"Lỗi tập thể"}
+    ],
+    answer:"A",
+    explainVI:
+`Nhìn/ nghe/ nghĩ sai = lỗi nhận thức → 認知ミス.`
+  },
+
+  // 32
+  {
+    id: 32,
+    question: "作業場所ややり方に潜む危険を事前に認識し、安全対策を考えることができる能力を何というか",
+    questionVI: "Năng lực nhận biết trước nguy hiểm và nghĩ biện pháp an toàn gọi là gì?",
+    options: [
+      {key:"A", text:"危険性（きけんせい）・有害性（ゆうがいせい）の認識能力", vi:"Năng lực nhận thức nguy hiểm/tác hại"},
+      {key:"B", text:"安全教育能力", vi:"Năng lực giáo dục an toàn"},
+      {key:"C", text:"事故発生時の対応能力", vi:"Năng lực xử lý khi xảy ra tai nạn"},
+      {key:"D", text:"現場監督能力", vi:"Năng lực giám sát công trường"}
+    ],
+    answer:"A",
+    explainVI:
+`Đúng theo mô tả “nhận thức nguy hiểm và có hại” → 危険性・有害性の認識能力.`
+  },
+
+  // 33
+  {
+    id: 33,
+    question: "職長（しょくちょう）の役割（やくわり）にないものを選べ",
+    questionVI: "Chọn việc KHÔNG thuộc vai trò của tổ trưởng.",
+    options: [
+      {key:"A", text:"人材（じんざい）管理（かんり）", vi:"Quản lý nhân lực"},
+      {key:"B", text:"設計図（せっけいず）の修正（しゅうせい）", vi:"Sửa bản vẽ thiết kế"},
+      {key:"C", text:"他職種との連絡・調整", vi:"Liên lạc/điều phối với nghề khác"},
+      {key:"D", text:"資材や機械の確認、点検・整備指導", vi:"Kiểm tra vật tư/máy móc, hướng dẫn kiểm tra/bảo dưỡng"}
+    ],
+    answer:"B",
+    explainVI:
+`Sửa bản vẽ thiết kế là việc của thiết kế/kỹ sư, không phải vai trò chính của 職長.`
+  },
+
+  // 34
+  {
+    id: 34,
+    question: "指導（しどう）の定義（ていぎ）は何というか",
+    questionVI: "Định nghĩa đúng của 'chỉ đạo/hướng dẫn' là gì?",
+    options: [
+      {key:"A", text:"相手に対して不適切な言動や行動をすること", vi:"Hành vi/lời nói không phù hợp với người khác"},
+      {key:"B", text:"個人情報を本人の了解なしで他の作業員に話す", vi:"Nói thông tin cá nhân khi chưa xin phép"},
+      {key:"C", text:"退職させる目的で程度の低い仕事を与える", vi:"Giao việc thấp kém để ép nghỉ"},
+      {key:"D", text:"相手の成長や発展を促すために建設的なアドバイスを行う", vi:"Đưa lời khuyên xây dựng để thúc đẩy phát triển"}
+    ],
+    answer:"D",
+    explainVI:
+`“指導” đúng nghĩa là hướng dẫn mang tính xây dựng giúp người khác tiến bộ.`
+  },
+
+  // 35
+  {
+    id: 35,
+    question: "必要なものを必要な数だけ配置し、不必要なものは廃棄することは何というか",
+    questionVI: "Chỉ để lại thứ cần, đủ số lượng; bỏ/loại thứ không cần: gọi là gì? (5S)",
+    options: [
+      {key:"A", text:"整理（せいり）", vi:"Seiri: sàng lọc/loại bỏ đồ không cần"},
+      {key:"B", text:"整頓（せいとん）", vi:"Seiton: sắp xếp đúng chỗ"},
+      {key:"C", text:"清潔（せいけつ）", vi:"Seiketsu: sạch sẽ/tiêu chuẩn hóa"},
+      {key:"D", text:"清掃（せいそう）", vi:"Seisou: vệ sinh"}
+    ],
+    answer:"A",
+    explainVI:
+`“不要なものは廃棄” = Seiri（整理）: bỏ cái không cần.`
+  },
+
+  // 36
+  {
+    id: 36,
+    question: "海洋土木工事において、海の中で作業ができる人を何と呼ぶか",
+    questionVI: "Trong công trình biển, người có thể làm việc dưới nước gọi là gì?",
+    options: [
+      {key:"A", text:"ガス溶接作業者", vi:"Thợ hàn khí"},
+      {key:"B", text:"発破（はっぱ）技士（ぎし）", vi:"Kỹ thuật nổ mìn"},
+      {key:"C", text:"加減圧（かげんあつ）係員", vi:"Nhân viên điều áp"},
+      {key:"D", text:"潜水士（せんすいし）", vi:"Thợ lặn (diver)"}
+    ],
+    answer:"D",
+    explainVI:
+`Làm việc dưới nước = 潜水士 (thợ lặn có chứng chỉ).`
+  },
+
+  // 37
+  {
+    id: 37,
+    question: "災害や事故発生時の対応について正しいのはどれか",
+    questionVI: "Khi xảy ra tai nạn/sự cố, cách xử lý đúng là gì?",
+    options: [
+      {key:"A", text:"非常停止をさせるために慌てて機械を操作する", vi:"Hoảng loạn thao tác máy để dừng"},
+      {key:"B", text:"手遅れにならないようにそのままにする", vi:"Để nguyên như vậy"},
+      {key:"C", text:"早く逃げる", vi:"Chạy trốn nhanh"},
+      {key:"D", text:"機械を非常停止し、被害者を救出する", vi:"Dừng khẩn cấp máy và cứu nạn nhân"}
+    ],
+    answer:"D",
+    explainVI:
+`Đúng quy trình: dừng khẩn cấp nguồn nguy hiểm → cứu nạn.`
+  },
+
+  // 38
+  {
+    id: 38,
+    question: "雇用保険法として、保険料は誰が払いますか。正しいものを選びなさい。",
+    questionVI: "Theo luật bảo hiểm thất nghiệp (雇用保険), phí bảo hiểm do ai trả?",
+    options: [
+      {key:"A", text:"労働者本人", vi:"Người lao động"},
+      {key:"B", text:"事業主", vi:"Chủ sử dụng lao động"},
+      {key:"C", text:"国庫負担", vi:"Ngân khố nhà nước"},
+      {key:"D", text:"労働者本人と事業主", vi:"Cả người lao động và chủ"}
+    ],
+    answer:"D",
+    explainVI:
+`雇用保険は基本: 労働者 + 事業主 cùng đóng (tỷ lệ khác nhau).`
+  },
+
+  // 39
+  {
+    id: 39,
+    question: "給排水（きゅうはいすい）衛生設備に含まない工事を一つ選びなさい。",
+    questionVI: "Chọn 1 công tác KHÔNG thuộc hệ thống cấp thoát nước – vệ sinh.",
+    options: [
+      {key:"A", text:"給水設備工事", vi:"Thi công cấp nước"},
+      {key:"B", text:"給湯設備工事", vi:"Thi công cấp nước nóng"},
+      {key:"C", text:"排水•通気設備", vi:"Thi công thoát nước/ thông khí"},
+      {key:"D", text:"吹（ふ）き付（つ）けウレタン断熱工事", vi:"Phun urethane cách nhiệt"}
+    ],
+    answer:"D",
+    explainVI:
+`Phun urethane là cách nhiệt, không thuộc cấp thoát nước vệ sinh.`
+  },
+
+  // 40
+  {
+    id: 40,
+    question: "橋梁（きょうりょう）工事は何のためにする工事ですか。正しいものを一つ選びなさい。",
+    questionVI: "Thi công cầu để làm gì? Chọn đáp án đúng.",
+    options: [
+      {key:"A", text:"人（ひと）や車（くるま）が通行（つうこう）するため", vi:"Để người và xe cộ qua lại"},
+      {key:"B", text:"山林（さんりん）を渡るため", vi:"Để vượt rừng núi"},
+      {key:"C", text:"河川に流れる水の量を調整するため", vi:"Để điều tiết lượng nước sông"},
+      {key:"D", text:"海や川を渡るため", vi:"Để vượt biển/sông (mơ hồ, nhưng mục tiêu chuẩn đề là giao thông)"}
+    ],
+    answer:"A",
+    explainVI:
+`Cầu (橋梁) mục đích chính: phục vụ giao thông (người/xe) → A.`
+  },
+
+  // 41–50: slot chờ sếp dán 10 câu còn lại
+  ...Array.from({length: 10}, (_,i)=>({
+    id: 41+i,
+    tip:false,
+    tipNote:"",
+    question:"(Chưa nhận được nội dung câu hỏi "+(41+i)+")",
+    questionVI:"Sếp dán 10 câu còn lại (41–50) vào đây là hoàn chỉnh 50/50.",
+    options:[
+      {key:"A", text:"(—)", vi:""},
+      {key:"B", text:"(—)", vi:""},
+      {key:"C", text:"(—)", vi:""},
+      {key:"D", text:"(—)", vi:""}
+    ],
+    answer:"A",
+    explainVI:"Chưa có dữ liệu câu này."
+  }))
+];
+
+let showAnswerBlocks = false;
+
+function esc(s){
+  return (s||'').replace(/[&<>"']/g, c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function render(){
+  document.getElementById('total').textContent = DATA.length;
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  DATA.forEach(q=>{
+    const div = document.createElement('div');
+    div.className = 'q';
+    div.id = 'q' + q.id;
+
+    const tipHtml = q.tip ? `<div class="tip">🔴 MẸO: ${esc(q.tipNote||'')}</div>` : '';
+
+    div.innerHTML = `
+      <div>
+        <div class="qnum">Câu ${q.id}</div>
+        ${tipHtml}
+        <div class="jp"><b>JP:</b> ${esc(q.question||'')}</div>
+        <div class="vi"><b>VI:</b> ${esc(q.questionVI||'')}</div>
+      </div>
+
+      <div class="opts">
+        ${(q.options||[]).map(o=>`
+          <label>
+            <input type="radio" name="q_${q.id}" value="${o.key}" onchange="onPick()">
+            <div>
+              <div><b>${o.key}.</b> ${esc(o.text||'')}</div>
+              <div class="muted">${esc(o.vi||'')}</div>
+            </div>
+          </label>
+        `).join('')}
+      </div>
+
+      <div class="result" id="r_${q.id}">
+        <div id="rline_${q.id}"></div>
+        <div class="muted" id="ans_${q.id}" style="display:none;margin-top:6px"></div>
+        <details id="exp_${q.id}" style="display:none">
+          <summary>Giải thích (VI)</summary>
+          <div class="muted" style="margin-top:6px;white-space:pre-wrap">${esc(q.explainVI||'')}</div>
+        </details>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function getPicked(qid){
+  const el = document.querySelector(`input[name="q_${qid}"]:checked`);
+  return el ? el.value : null;
+}
+
+function onPick(){
+  const picked = DATA.reduce((n,q)=>n + (getPicked(q.id)?1:0), 0);
+  document.getElementById('picked').textContent = picked;
+}
+
+function checkAll(){
+  let correct = 0, wrong = 0;
+  DATA.forEach(q=>{
+    const picked = getPicked(q.id);
+    const box = document.getElementById('r_'+q.id);
+    const line = document.getElementById('rline_'+q.id);
+    const ans = document.getElementById('ans_'+q.id);
+    const exp = document.getElementById('exp_'+q.id);
+
+    box.style.display = 'block';
+
+    if(!picked) {
+      line.innerHTML = `<span class="bad">✗ Chưa chọn đáp án</span>`;
+    } else if(picked === q.answer) {
+      correct++;
+      line.innerHTML = `<span class="ok">✓ ĐÚNG</span> (Bạn chọn ${picked})`;
+    } else {
+      wrong++;
+      line.innerHTML = `<span class="bad">✗ SAI</span> (Bạn chọn ${picked})`;
+    }
+
+    ans.textContent = `Đáp án đúng: ${q.answer}`;
+    ans.style.display = showAnswerBlocks ? 'block' : 'none';
+    exp.style.display = showAnswerBlocks ? 'block' : 'none';
+  });
+  document.getElementById('correct').textContent = correct;
+  document.getElementById('wrong').textContent = wrong;
+}
+
+function toggleAnswers(){
+  showAnswerBlocks = !showAnswerBlocks;
+  DATA.forEach(q=>{
+    const ans = document.getElementById('ans_'+q.id);
+    const exp = document.getElementById('exp_'+q.id);
+    const box = document.getElementById('r_'+q.id);
+    if(!box) return;
+    box.style.display = 'block';
+    if(ans) ans.style.display = showAnswerBlocks ? 'block' : 'none';
+    if(exp) exp.style.display = showAnswerBlocks ? 'block' : 'none';
+  });
+}
+
+function resetAll(){
+  DATA.forEach(q=>{
+    document.querySelectorAll(`input[name="q_${q.id}"]`).forEach(r=>r.checked=false);
+    const box = document.getElementById('r_'+q.id);
+    if(box) box.style.display='none';
+  });
+  document.getElementById('picked').textContent = 0;
+  document.getElementById('correct').textContent = 0;
+  document.getElementById('wrong').textContent = 0;
+  showAnswerBlocks = false;
+  scrollToTop();
+}
+
+function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+
+render();
+</script>
+</body>
+</html>
